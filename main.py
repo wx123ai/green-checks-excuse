@@ -23,6 +23,9 @@ def main() -> int:
     if not TEXT.strip():
         print("entry is only whitespace", file=sys.stderr)
         return 1
+    if "\n" in TEXT or "\r" in TEXT:
+        print("entry must be a single line", file=sys.stderr)
+        return 1
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "entry.txt"
